@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#f7f9fc" />
+  <meta name="description" content="A personal AI/ML and Computer Science study planner with schedules, resources, projects and progress tracking." />
+  <title>Study Desk — AI/ML Planner</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark">S</div>
+        <div><div class="brand-name">Study Desk</div><div class="brand-sub">PERSONAL LEARNING OS</div></div>
+      </div>
+      <div class="sidebar-label">WORKSPACE</div>
+      <nav class="side-nav" aria-label="Main navigation">
+        <button class="nav-item active" data-view="dashboard"><span class="nav-icon">⌂</span>Overview</button>
+        <button class="nav-item" data-view="aiml"><span class="nav-icon">◈</span>AI/ML Roadmap <span class="nav-count">12</span></button>
+        <button class="nav-item" data-view="university"><span class="nav-icon">▤</span>University Core <span class="nav-count">23</span></button>
+        <button class="nav-item" data-view="calendar"><span class="nav-icon">▦</span>Study Calendar</button>
+        <button class="nav-item" data-view="resources"><span class="nav-icon">↗</span>Resources</button>
+        <button class="nav-item" data-view="projects"><span class="nav-icon">▣</span>Projects</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="local-status"><span class="status-dot"></span><div><b>Private workspace</b><small>Your data stays on this device</small></div></div>
+        <button class="nav-item" data-view="settings"><span class="nav-icon">⚙</span>Settings & Backup</button>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="Open navigation">☰</button>
+        <div class="breadcrumb"><span>Workspace</span><span class="crumb-sep">/</span><b id="pageName">Overview</b></div>
+        <div class="top-actions">
+          <div class="today-chip" id="topDate"></div>
+          <button class="btn btn-primary btn-small" id="quickAdd">＋ Add study task</button>
+          <div class="avatar">S</div>
+        </div>
+      </header>
+      <div class="content" id="content" aria-live="polite"></div>
+      <nav class="mobile-nav" aria-label="Mobile navigation">
+        <button class="mobile-nav-item active" data-view="dashboard"><span>⌂</span>Home</button>
+        <button class="mobile-nav-item" data-view="aiml"><span>◈</span>AI/ML</button>
+        <button class="mobile-nav-item" data-view="university"><span>▤</span>University</button>
+        <button class="mobile-nav-item" data-view="calendar"><span>▦</span>Calendar</button>
+        <button class="mobile-nav-item" data-view="resources"><span>↗</span>Files</button>
+      </nav>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="modalBackdrop" hidden>
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-head"><div><div class="eyebrow" id="modalEyebrow">STUDY DESK</div><h2 id="modalTitle">Add item</h2></div><button class="icon-btn" id="modalClose" aria-label="Close">✕</button></div>
+      <div class="modal-body" id="modalBody"></div>
+    </section>
+  </div>
+
+  <script src="curriculum.js"></script>
+  <script src="app.js"></script>
+  <script>if ('serviceWorker' in navigator && location.protocol.startsWith('http')) { window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(()=>{})); }</script>
+</body>
+</html>
